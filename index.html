@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List App</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="container mt-5">
+        <div class="todo-container shadow">
+
+            <h2 class="text-center mb-4">Todo List Application</h2>
+
+            <!-- Input Section -->
+            <div class="input-group mb-3">
+                <input
+                    type="text"
+                    id="taskInput"
+                    class="form-control"
+                    placeholder="Enter a task"
+                />
+
+                <button class="btn btn-primary" onclick="addTask()">
+                    Add Task
+                </button>
+            </div>
+
+            <!-- Error Message -->
+            <p id="errorMessage" class="text-danger"></p>
+
+            <!-- Search -->
+            <input
+                type="text"
+                id="searchInput"
+                class="form-control mb-3"
+                placeholder="Search task..."
+                onkeyup="searchTask()"
+            />
+
+            <!-- Filter Buttons -->
+            <div class="d-flex justify-content-center gap-2 mb-4">
+                <button class="btn btn-outline-dark" onclick="filterTasks('all')">
+                    All
+                </button>
+
+                <button class="btn btn-outline-success" onclick="filterTasks('completed')">
+                    Completed
+                </button>
+
+                <button class="btn btn-outline-warning" onclick="filterTasks('pending')">
+                    Pending
+                </button>
+            </div>
+
+            <!-- Task List -->
+            <ul id="taskList" class="list-group"></ul>
+
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
